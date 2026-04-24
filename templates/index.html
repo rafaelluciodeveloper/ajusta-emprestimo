@@ -45,9 +45,18 @@
             transform: translateY(-5px);
         }
 
+        .brand-logo {
+            display: block;
+            margin: 0 auto 20px;
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+        }
+
         h1 {
             color: var(--primary-dark);
             font-weight: 500;
+            margin-top: 0;
             margin-bottom: 30px;
             font-size: 1.5rem;
         }
@@ -124,7 +133,6 @@
             transform: translateY(1px);
         }
 
-        /* Loading animation */
         .spinner {
             display: none;
             width: 20px;
@@ -141,12 +149,22 @@
                 transform: rotate(360deg);
             }
         }
+
+        .footer-copy {
+            margin-top: 24px;
+            margin-bottom: 0;
+            font-size: 0.75rem;
+            color: #888;
+            font-weight: 400;
+        }
     </style>
 </head>
 
 <body>
 
     <div class="container">
+        <img class="brand-logo" src="{{ url_for('logo') }}" alt="Logo" width="220">
+
         <h1>Ajuste de Arquivo</h1>
 
         <form id="uploadForm" action="/ajusta" method="post" enctype="multipart/form-data">
@@ -165,6 +183,8 @@
                 <div class="spinner" id="btnSpinner"></div>
             </button>
         </form>
+
+        <p class="footer-copy">Copyright © Sistemas Padrão</p>
     </div>
 
     <script>
@@ -187,11 +207,10 @@
         });
 
         form.addEventListener('submit', async function (e) {
-            e.preventDefault(); // Prevent default form submission
+            e.preventDefault();
 
             if (fileInput.files.length === 0) return;
 
-            // UI Loading State
             btnText.style.display = 'none';
             btnSpinner.style.display = 'block';
             submitBtn.disabled = true;
@@ -205,7 +224,6 @@
                 });
 
                 if (!response.ok) {
-                    // Start by trying to read error as text/json
                     let errorMsg = "Ocorreu um erro desconhecido.";
                     try {
                         const errorData = await response.json();
@@ -218,13 +236,11 @@
                     throw new Error(`Erro do servidor (${response.status}): ${errorMsg}`);
                 }
 
-                // If successful, handle file download
                 const blob = await response.blob();
                 const downloadUrl = window.URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = downloadUrl;
 
-                // Try to get filename from header
                 const contentDisposition = response.headers.get('Content-Disposition');
                 let filename = 'ajustado.csv';
                 if (contentDisposition) {
@@ -244,7 +260,6 @@
                 alert("Falha ao processar arquivo:\n" + error.message);
                 console.error(error);
             } finally {
-                // Reset UI
                 btnText.style.display = 'block';
                 btnSpinner.style.display = 'none';
                 submitBtn.disabled = false;
