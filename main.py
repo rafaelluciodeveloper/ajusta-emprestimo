@@ -20,7 +20,7 @@ async def serve_logo():
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html")
 
 @app.post("/ajusta")
 async def adjust_csv(file: UploadFile = File(...)):
